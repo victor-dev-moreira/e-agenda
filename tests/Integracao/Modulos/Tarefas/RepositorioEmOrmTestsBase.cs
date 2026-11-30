@@ -37,7 +37,7 @@ public abstract class RepositorioEmOrmTestsBase
 
 
         dbContext.Database.EnsureDeleted();
-        dbContext.Database.EnsureCreated();
+        dbContext.Database.Migrate();
 
         CriarUsuario(dbContext, usuarioId);
     }
