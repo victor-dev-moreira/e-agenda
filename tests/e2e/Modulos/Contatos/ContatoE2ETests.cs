@@ -32,7 +32,7 @@ public sealed class ContatoE2ETests : E2ETestsBase
         await Assertions.Expect(card).ToBeVisibleAsync();
         await Assertions.Expect(card.Locator(".card-title")).ToHaveTextAsync("Vasco Gama");
         await Assertions.Expect(card.GetByText("vasco@gmail.com", new() { Exact = true })).ToBeVisibleAsync();
-        await Assertions.Expect(card.GetByText("(47) 99999-7772", new() { Exact = true })).ToBeVisibleAsync();
+        await Assertions.Expect(card.GetByText("(47) 99999-7777", new() { Exact = true })).ToBeVisibleAsync();
         await Assertions.Expect(card.GetByText("Jogador", new() { Exact = true })).ToBeVisibleAsync();
         await Assertions.Expect(card.GetByText("Copa Do Brasil", new() { Exact = true })).ToBeVisibleAsync();
     }
