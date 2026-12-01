@@ -10,7 +10,9 @@ public static class ConfiguracaoConexaoSqlServer
         string connectionString = configuration.GetConnectionString("SqlServer")
             ?? throw new InvalidOperationException("A ConnectionStrings:SqlServer não foi configurada.");
 
-        string? password = configuration["MSSQL_SA_PASSWORD"] ?? LerSenhaDoArquivoEnv();
+        string? password = configuration["MSSQL_SA_PASSWORD"]
+            ?? Environment.GetEnvironmentVariable("MSSQL_SA_PASSWORD")
+            ?? LerSenhaDoArquivoEnv();
 
         if (string.IsNullOrWhiteSpace(password))
             throw new InvalidOperationException("Configure MSSQL_SA_PASSWORD no ambiente ou no arquivo .env.");
