@@ -11,6 +11,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+{
+    ["ConnectionStrings:SqlServer"] = ConfiguracaoConexaoSqlServer.ObterConnectionString(builder.Configuration)
+});
+
 // Configura Camada de Infraestrutura
 builder.Services.AdicionarCamadaInfraestrutura(builder.Configuration);
 

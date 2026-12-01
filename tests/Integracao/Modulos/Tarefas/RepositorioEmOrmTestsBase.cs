@@ -23,7 +23,7 @@ public abstract class RepositorioEmOrmTestsBase
             .AddUserSecrets(typeof(RepositorioTarefaEmOrmTests).Assembly)
             .Build();
 
-        connectionString = configuration.GetConnectionString("SqlServer");
+        connectionString = ConfiguracaoConexaoSqlServer.ObterConnectionString(configuration);
 
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new InvalidOperationException("A connectionStrings:SqlServer não foi configurada!");

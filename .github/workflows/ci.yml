@@ -54,6 +54,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    env:
+      MSSQL_SA_PASSWORD: "Vasco@1234"
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
